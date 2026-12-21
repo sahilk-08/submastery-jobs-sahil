@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   The design lives here. Components use these classes plus Tailwind utilities,
+   so changing a colour or a radius in tailwind.config.js changes the whole site.
+   --------------------------------------------------------------------------- */
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+  a {
+    @apply text-accent;
+  }
+  a:hover {
+    @apply underline;
+  }
+  :focus-visible {
+    outline: 2px solid #b9ccf7;
+    outline-offset: 1px;
+  }
+}
+
+@layer components {
+  /* Page container: 1040px wide, 16px gutters. */
+  .wrap {
+    @apply mx-auto w-full max-w-[1040px] px-4;
+  }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-[10px] border border-line bg-white px-3 py-[9px] text-center text-[13.5px] font-semibold text-ink;
+  }
+  .btn:hover {
+    @apply border-[#c9d2e3] no-underline;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-white;
+  }
+  .btn-primary:hover {
+    @apply border-accent-hover bg-accent-hover;
+  }
+  .btn-ghost {
+    @apply bg-[#f6f8fc];
+  }
+  .btn-apply {
+    @apply flex-1 border-accent bg-accent text-white;
+  }
+  .btn-apply:hover {
+    @apply border-accent-hover bg-accent-hover;
+  }
+  .btn-match {
+    @apply flex-1 bg-white;
+  }
+
+  /* ---------- small pieces ---------- */
+  .stat {
+    @apply rounded-full border border-line bg-white px-3 py-[6px] text-[13px] text-muted;
+  }
+  .stat b {
+    @apply text-ink;
+  }
+  .tag {
+    @apply rounded-md bg-[#f3f5f9] px-[7px] py-[3px] text-[12px] text-[#38445a];
+  }
+  .tag-sal {
+    @apply bg-green-soft text-[#14532d];
+  }
+  .chip {
+    @apply cursor-pointer whitespace-nowrap rounded-full border border-line bg-white px-[13px] py-[7px] text-[13.5px] font-semibold text-ink;
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-ink bg-ink text-white;
+  }
+  .fine {
+    @apply mt-3 text-[12px] text-muted;
+  }
+  .crumbs {
+    @apply mt-3.5 text-[13px] text-muted;
+  }
+  .crumbs a {
+    @apply text-muted;
+  }
+  .panel {
+    @apply my-3.5 rounded-card border border-line bg-white p-4;
+  }
+  .panel h2 {
+    @apply mb-1.5 text-[17px] tracking-[-.01em];
+  }
+  .panel p {
+    @apply mb-2.5 text-[14.5px] leading-normal;
+  }
+  .panel p:last-child {
+    @apply mb-0;
+  }
+  .empty {
+    @apply rounded-card border border-dashed border-line bg-white px-[26px] py-[26px] text-center text-muted;
+  }
+  .emptybox {
+    @apply rounded-xl border border-dashed border-[#c9d3e4] bg-white p-3.5 text-[14px] text-muted;
+  }
+
+  /* ---------- job family labels ---------- */
+  .fam {
+    @apply rounded-md px-2 py-[3px] text-[11px] font-bold uppercase tracking-[.05em];
+  }
+  .fam-production {
+    @apply bg-[#eef2ff] text-[#3730a3];
+  }
+  .fam-quality {
+    @apply bg-green-soft text-green;
+  }
+  .fam-maintenance {
+    @apply bg-amber-soft text-amber;
+  }
+  .fam-supply {
+    @apply bg-[#eef6ff] text-[#0369a1];
+  }
+
+  /* ---------- the jobs list ---------- */
+  .job {
+    @apply flex flex-col rounded-card border border-line bg-card p-4;
+  }
+  .snip {
+    @apply mb-3 text-[13px] text-[#4a5568];
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .joblist {
+    @apply mt-2.5 grid gap-2.5;
+  }
+
+  /* ---------- course cards and panels ---------- */
+  .cgrid {
+    @apply mt-3 grid gap-2.5;
+  }
+  .ccard {
+    @apply flex items-center justify-between gap-3 rounded-xl border border-line bg-white px-3.5 py-[13px] text-ink;
+  }
+  .ccard:hover {
+    @apply border-[#c9d7f5] no-underline;
+  }
+  .cta {
+    @apply my-3.5 rounded-xl border border-[#cfe0ff] bg-accent-soft p-3.5;
+  }
+  .kwlinks {
+    @apply flex flex-wrap gap-1.5;
+  }
+  .kwlinks span {
+    @apply rounded-full bg-accent-soft px-2.5 py-1 text-[12px] text-[#12325f];
+  }
+  .jobmini {
+    @apply rounded-xl border border-line bg-white px-3.5 py-3;
+  }
+  .jobmini h3 {
+    @apply text-[14.5px] leading-[1.3];
+  }
+  .jobmini h3 a {
+    @apply text-ink;
+  }
+  .jobmini .co {
+    @apply mb-[7px] mt-[3px] text-[13px] text-muted;
+  }
+  .mkw {
+    @apply mt-[7px] text-[12px] text-muted;
+  }
+
+  /* ---------- resume match ---------- */
+  .score {
+    @apply my-4 flex items-center gap-3.5 rounded-xl border border-line bg-[#f8fafc] p-3.5;
+  }
+  .ring {
+    @apply grid h-[84px] w-[84px] flex-none place-items-center rounded-full text-[22px] font-extrabold tracking-[-.02em];
+  }
+  .ring span {
+    @apply block text-center text-[11px] font-semibold tracking-normal text-muted;
+  }
+  .kws {
+    @apply flex flex-wrap gap-1.5;
+  }
+  .kw {
+    @apply rounded-md px-2 py-1 text-[12.5px];
+  }
+  .kw-have {
+    @apply bg-green-soft text-[#14532d];
+  }
+  .kw-miss {
+    @apply bg-amber-soft text-[#7c2d12];
+  }
+  .course-gap {
+    @apply mb-2 flex items-center justify-between gap-3 rounded-xl border border-line bg-white p-3;
+  }
+}
